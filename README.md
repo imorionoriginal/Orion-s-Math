@@ -1,24 +1,29 @@
 ﻿# OrionsMath
 
-Minimalist, siyah temalÄ± zihinden aritmetik antrenÃ¶rÃ¼. TarayÄ±cÄ±da Ã§alÄ±ÅŸÄ±r, telefona ve PC'ye uygulama olarak kurulabilir (PWA), internet olmadan da aÃ§Ä±lÄ±r.
+Minimalist, siyah temalı zihinden aritmetik antrenörü. Tarayıcıda çalışır, telefona ve PC'ye uygulama olarak kurulabilir (PWA), internet olmadan da açılır. Türkçe ve İngilizce.
 
-**CanlÄ±:** https://imorionoriginal.github.io/Orion-s-Math/
+Minimal, all-black mental math trainer. Runs in the browser, installs as an app on phone and PC, works offline. Turkish and English.
 
-## Modlar
-- **Klasik** â€“ sÃ¼re bitene kadar en Ã§ok doÄŸru (30 sn â€“ 5 dk ya da Ã¶zel)
-- **Sprint** â€“ N soruyu en kÄ±sa sÃ¼rede Ã§Ã¶z
-- **Hayatta Kal** â€“ doÄŸru +sÃ¼re, hata/atlama âˆ’sÃ¼re
-- **Zen** â€“ sÃ¼resiz pratik
-- **ZayÄ±f Noktalar** â€“ geÃ§miÅŸindeki en yavaÅŸ ve hatalÄ± sorular
+**Canlı / Live:** https://imorionoriginal.github.io/Orion-s-Math/
 
-## GeliÅŸim takibi
-Oyun sonu analizi (yavaÅŸ/hatalÄ± sorular, iÅŸlem bazÄ±nda sÃ¼re, yorgunluk), rekorlar, geliÅŸim grafiÄŸi, Ã§arpma/bÃ¶lme/toplama Ä±sÄ± haritasÄ±, en zayÄ±f 15 soru ve "bu hatalarÄ± Ã§alÄ±ÅŸ" tekrarÄ±.
+## Modlar / Modes
+- **Klasik / Classic** – süre bitene kadar en çok doğru
+- **Sprint** – N soruyu en kısa sürede çöz
+- **Hayatta Kal / Survival** – doğru +süre, hata −süre
+- **Ani Ölüm / Sudden Death** – ilk hatada biter (isteğe bağlı soru başı süre)
+- **Zincir / Chain** – her cevap sonraki sorunun ilk sayısı olur
+- **Günlük / Daily** – günün sabit soruları, 60 sn
+- **Zen** – süresiz pratik
+- **Zayıf Nokta / Weak Spots** – en yavaş ve hatalı soruların
 
-## KÄ±sayollar
-`Enter` baÅŸla/tekrar Â· `1â€“5` mod Â· `Esc` duraklat Â· `Tab` atla Â· `R` yeniden Â· `D` hatalarÄ± Ã§alÄ±ÅŸ
+## Gelişim takibi
+Oyun sonu analizi (yavaş/hatalı sorular, işlem bazında süre, yorgunluk), rekorlar, gelişim grafiği, çarpma/bölme/toplama ısı haritası, en zayıf sorular ve "bu hataları çalış" tekrarı.
+
+## Kısayollar
+`Enter` başla/tekrar · `1–8` mod · `Esc` duraklat · `Tab` atla · `R` yeniden · `D` hataları çalış
 
 ## Kurulum
-- **Android / PC (Chrome, Edge):** siteyi aÃ§ â†’ menÃ¼ â†’ *UygulamayÄ± yÃ¼kle* (ya da Ã¼stteki **YÃ¼kle** dÃ¼ÄŸmesi)
-- **iPhone (Safari):** PaylaÅŸ â†’ *Ana Ekrana Ekle*
+- **Android / PC (Chrome, Edge):** siteyi aç → menü → *Uygulamayı yükle* (ya da üstteki **Yükle** düğmesi)
+- **iPhone (Safari):** Paylaş → *Ana Ekrana Ekle*
 
-Veriler yalnÄ±zca cihazda (localStorage) tutulur; Ayarlar â†’ Veri'den JSON yedek alÄ±nabilir.
+Veriler yalnızca cihazda (localStorage) tutulur; Ayarlar → Veri'den JSON yedek alınabilir.
