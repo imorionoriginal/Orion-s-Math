@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Minimalist zihinden aritmetik antrenörü">
+<meta name="description" content="Minimal mental math trainer · Minimalist zihinden aritmetik antrenörü">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -20,70 +20,43 @@
 <body>
 <div id="app">
 
-  <header class="topbar" id="topbar">
-    <button class="brand" data-nav="home" aria-label="Ana sayfa">
+  <header class="topbar">
+    <button class="brand" data-nav="home" aria-label="OrionsMath">
       <span class="brand-mark">±</span><span>OrionsMath</span>
     </button>
-    <nav class="nav">
-      <button data-nav="home" class="active">Oyna</button>
-      <button data-nav="stats">İstatistik</button>
-      <button data-nav="settings">Ayarlar</button>
-      <button id="installBtn" class="install" hidden>Yükle</button>
-    </nav>
+    <div class="top-right">
+      <button id="installBtn" class="install" hidden data-i18n="install"></button>
+      <nav class="nav">
+        <button data-nav="home" class="active" data-i18n="navPlay"></button>
+        <button data-nav="stats" data-i18n="navStats"></button>
+        <button data-nav="settings" data-i18n="navSettings"></button>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <!-- HOME -->
-    <section id="view-home" class="view active">
-      <div class="home-wrap">
-        <div class="hero">
-          <div class="pb-line"><span class="muted">Rekor</span> <strong id="homePB">—</strong></div>
-          <div class="pb-sub muted" id="homeConfigLabel"></div>
-        </div>
+    <section id="view-home" class="view active"><div class="page" id="home"></div></section>
 
-        <div class="block">
-          <div class="label">Mod</div>
-          <div class="modes" id="modeList"></div>
-        </div>
-
-        <div class="block" id="durationBlock">
-          <div class="label" id="durationLabel">Süre</div>
-          <div class="chips" id="durationChips"></div>
-        </div>
-
-        <div class="block">
-          <div class="label">İşlemler</div>
-          <div class="chips ops" id="opChips"></div>
-          <div class="ranges muted" id="rangeSummary"></div>
-        </div>
-
-        <div class="block">
-          <div class="label">Hazır ayar</div>
-          <select id="presetSelect" class="select"></select>
-        </div>
-
-        <button id="startBtn" class="primary big">Başla <kbd>Enter</kbd></button>
-        <p class="hint muted" id="homeHint">Rakam yaz · <kbd>⌫</kbd> sil · <kbd>Tab</kbd> atla · <kbd>Esc</kbd> duraklat</p>
-      </div>
-    </section>
-
-    <!-- GAME -->
     <section id="view-game" class="view" aria-live="polite">
       <div class="game">
         <div class="game-top">
-          <button class="ghost icon" id="pauseBtn" aria-label="Duraklat">❚❚</button>
+          <button class="icon" id="pauseBtn" data-i18n-aria="pause">
+            <svg class="i" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>
+          </button>
           <div class="hud">
-            <span id="hudTimer" class="hud-timer">2:00</span>
+            <span id="hudTimer" class="hud-timer">0:00</span>
             <span id="hudScore" class="hud-score">0</span>
           </div>
-          <button class="ghost icon" id="skipBtn" aria-label="Atla">⇥</button>
+          <button class="icon" id="skipBtn" data-i18n-aria="skip">
+            <svg class="i" viewBox="0 0 24 24"><path d="M5 6l7 6-7 6M13 6l7 6-7 6"/></svg>
+          </button>
         </div>
         <div class="progress"><div id="progressBar"></div></div>
 
-        <div class="stage" id="stage">
-          <div class="problem" id="problem">—</div>
+        <div class="stage">
+          <div class="problem" id="problem"></div>
           <div class="answer" id="answer"><span class="caret"></span></div>
-          <div class="sub-hud muted" id="subHud"></div>
+          <div class="sub-hud" id="subHud"></div>
         </div>
 
         <div class="keypad" id="keypad"></div>
@@ -91,30 +64,19 @@
         <div class="overlay" id="countdown" hidden><div class="count" id="countNum">3</div></div>
         <div class="overlay" id="pauseOverlay" hidden>
           <div class="pause-card">
-            <div class="pause-title">Duraklatıldı</div>
-            <button class="primary" id="resumeBtn">Devam <kbd>Esc</kbd></button>
-            <button class="secondary" id="restartBtn">Yeniden başla <kbd>R</kbd></button>
-            <button class="secondary" id="finishBtn">Bitir ve sonuçlar</button>
-            <button class="ghost" id="quitBtn">Menüye dön</button>
+            <div class="pause-title" data-i18n="paused"></div>
+            <button class="primary" id="resumeBtn"><span data-i18n="resume"></span> <kbd>Esc</kbd></button>
+            <button class="secondary" id="restartBtn"><span data-i18n="restart"></span> <kbd>R</kbd></button>
+            <button class="secondary" id="finishBtn" data-i18n="finish"></button>
+            <button class="ghost" id="quitBtn" data-i18n="toMenu"></button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- RESULTS -->
-    <section id="view-results" class="view">
-      <div class="results" id="results"></div>
-    </section>
-
-    <!-- STATS -->
-    <section id="view-stats" class="view">
-      <div class="stats" id="stats"></div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section id="view-settings" class="view">
-      <div class="settings" id="settings"></div>
-    </section>
+    <section id="view-results" class="view"><div class="page" id="results"></div></section>
+    <section id="view-stats" class="view"><div class="page" id="stats"></div></section>
+    <section id="view-settings" class="view"><div class="page" id="settings"></div></section>
   </main>
 
   <div class="toast" id="toast" role="status"></div>

@@ -1,5 +1,5 @@
 // OrionsMath service worker: offline cache. Bump CACHE when files change.
-const CACHE = 'orionsmath-v1';
+const CACHE = 'orionsmath-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png',
