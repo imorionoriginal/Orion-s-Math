@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Minimalist zihinden aritmetik antrenörü">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OrionsMath">
+<title>OrionsMath</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar" id="topbar">
+    <button class="brand" data-nav="home" aria-label="Ana sayfa">
+      <span class="brand-mark">±</span><span>OrionsMath</span>
+    </button>
+    <nav class="nav">
+      <button data-nav="home" class="active">Oyna</button>
+      <button data-nav="stats">İstatistik</button>
+      <button data-nav="settings">Ayarlar</button>
+      <button id="installBtn" class="install" hidden>Yükle</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="view-home" class="view active">
+      <div class="home-wrap">
+        <div class="hero">
+          <div class="pb-line"><span class="muted">Rekor</span> <strong id="homePB">—</strong></div>
+          <div class="pb-sub muted" id="homeConfigLabel"></div>
+        </div>
+
+        <div class="block">
+          <div class="label">Mod</div>
+          <div class="modes" id="modeList"></div>
+        </div>
+
+        <div class="block" id="durationBlock">
+          <div class="label" id="durationLabel">Süre</div>
+          <div class="chips" id="durationChips"></div>
+        </div>
+
+        <div class="block">
+          <div class="label">İşlemler</div>
+          <div class="chips ops" id="opChips"></div>
+          <div class="ranges muted" id="rangeSummary"></div>
+        </div>
+
+        <div class="block">
+          <div class="label">Hazır ayar</div>
+          <select id="presetSelect" class="select"></select>
+        </div>
+
+        <button id="startBtn" class="primary big">Başla <kbd>Enter</kbd></button>
+        <p class="hint muted" id="homeHint">Rakam yaz · <kbd>⌫</kbd> sil · <kbd>Tab</kbd> atla · <kbd>Esc</kbd> duraklat</p>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section id="view-game" class="view" aria-live="polite">
+      <div class="game">
+        <div class="game-top">
+          <button class="ghost icon" id="pauseBtn" aria-label="Duraklat">❚❚</button>
+          <div class="hud">
+            <span id="hudTimer" class="hud-timer">2:00</span>
+            <span id="hudScore" class="hud-score">0</span>
+          </div>
+          <button class="ghost icon" id="skipBtn" aria-label="Atla">⇥</button>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+
+        <div class="stage" id="stage">
+          <div class="problem" id="problem">—</div>
+          <div class="answer" id="answer"><span class="caret"></span></div>
+          <div class="sub-hud muted" id="subHud"></div>
+        </div>
+
+        <div class="keypad" id="keypad"></div>
+
+        <div class="overlay" id="countdown" hidden><div class="count" id="countNum">3</div></div>
+        <div class="overlay" id="pauseOverlay" hidden>
+          <div class="pause-card">
+            <div class="pause-title">Duraklatıldı</div>
+            <button class="primary" id="resumeBtn">Devam <kbd>Esc</kbd></button>
+            <button class="secondary" id="restartBtn">Yeniden başla <kbd>R</kbd></button>
+            <button class="secondary" id="finishBtn">Bitir ve sonuçlar</button>
+            <button class="ghost" id="quitBtn">Menüye dön</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="view-results" class="view">
+      <div class="results" id="results"></div>
+    </section>
+
+    <!-- STATS -->
+    <section id="view-stats" class="view">
+      <div class="stats" id="stats"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <div class="settings" id="settings"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
